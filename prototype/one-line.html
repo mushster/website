@@ -67,6 +67,13 @@ li a.k { text-decoration: none; }
 .out { font-variant-numeric: lining-nums; }
 #p-elsewhere li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 #p-elsewhere .out { padding-block: 3px; }
+/* Papers: the title and its way out, then the small print. */
+#p-biology li { margin-top: 24px; }
+#p-biology li p { margin-top: 4px; color: var(--soft); }
+#p-biology h2 { align-items: baseline; gap: 24px; }
+#p-biology h2 > span { flex: 1; min-width: 0; text-wrap: balance; }
+#p-biology h2 .out { flex: none; padding-block: 0; }
+.nb { white-space: nowrap; }
 @media (max-width: 600px) { :root { --table: 176px; } body { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 </style>
@@ -94,7 +101,7 @@ li a.k { text-decoration: none; }
   </div>
   <div class="page" id="p-hanover-park" data-d="park"><p>I do engineering things at Hanover Park.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.hanoverpark.com" target="_blank" rel="noopener">hanoverpark.com</a></span></div></div>
   <div class="page" id="p-georgia-tech" data-d="bee"><p>I studied computer science at Georgia Tech, where I worked on <a class="k" data-d="helix" href="#biology">machine learning for biology</a> and on <a class="k" data-d="robot" href="#robots">decision making for autonomous robots</a>.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.gatech.edu" target="_blank" rel="noopener">gatech.edu</a></span></div></div>
-  <div class="page" id="p-biology" data-d="helix"><p>I studied the applications of machine learning methods to science, focusing on biological contexts, with Amirali Aghazadeh.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://amirmohan.github.io/" target="_blank" rel="noopener">amirmohan.github.io</a></span></div></div>
+  <div class="page" id="p-biology" data-d="helix"><p>I studied the applications of machine learning methods to science, focusing on biological contexts, with Amirali Aghazadeh.</p><ul><li><h2><span>SpecMER: Fast Protein Generation with <span class="nb">K-mer</span> Guided Speculative Decoding</span><a class="out" data-d="protein" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/18ab6eac1334e336a54fc81cad539bf5-Abstract-Conference.html" target="_blank" rel="noopener">neurips.cc</a></h2><p>A small model drafts new proteins and a larger one checks them, guided by patterns found in nature. It runs 24 to 32% faster.</p><p>Thomas Walton, Darin Tsui, Aryan Musharaf, Amirali Aghazadeh. NeurIPS 2025, spotlight.</p></li><li><h2><span>SHAP zero Explains Biological Sequence Models with Near-zero Marginal Cost for Future Queries</span><a class="out" data-d="zero" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/78d002ebdbdfe4791c462d211fafdafd-Abstract-Conference.html" target="_blank" rel="noopener">neurips.cc</a></h2><p>It explains what a model has learned about DNA and proteins, at almost no extra cost for each new sequence.</p><p>Darin Tsui, Aryan Musharaf, Yigit Efe Erginbas, Justin Kang, Amirali Aghazadeh. NeurIPS 2025.</p></li></ul><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://amirmohan.github.io/" target="_blank" rel="noopener">amirmohan.github.io</a></span></div></div>
   <div class="page" id="p-robots" data-d="robot"><p>I worked on decision making for autonomous robots with Ye Zhao.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.me.gatech.edu/faculty/zhao" target="_blank" rel="noopener">me.gatech.edu</a></span></div></div>
   <div class="page" id="p-box" data-d="box"><p>I worked on partner integrations at Box, where I designed and built cloud recordings for Box’s Zoom integration.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.box.com/partners/zoom" target="_blank" rel="noopener">box.com</a></span></div></div>
   <div class="page" id="p-questions" data-d="book"><p>I try to spend a lot of my free time reading. I think most questions you could have in life have been asked and answered many times before, and I try to find answers of my own whether it’s in history books, biographies, fiction, or even academic papers/textbooks.</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
@@ -142,12 +149,27 @@ const maze = () => {
   return [[0, 0], ...s, ...back(s), [96, 0]];
 };
 
+// A folded chain of amino acids: along the thread, once around each bead, on to the next.
+const protein = () => {
+  const at = [[34, -30], [54, -46], [42, -68], [58, -88], [82, -84], [88, -60], [76, -40], [98, -26], [120, -40], [114, -64], [124, -88], [148, -80], [152, -54], [146, -28]], R = 7;
+  const p = [[0, 0], [10, -2], [20, -9]];
+  at.forEach(([x, y], i) => {
+    const [px, py] = i ? at[i - 1] : [20, -9], [nx, ny] = at[i + 1] || [162, -8];
+    const a = Math.atan2(py - y, px - x), b = Math.atan2(ny - y, nx - x), turn = Math.PI * 2 + ((b - a + Math.PI * 4) % (Math.PI * 2));
+    for (let k = 0; k <= 36; k++) p.push([x + R * Math.cos(a + (turn * k) / 36), y + R * Math.sin(a + (turn * k) / 36)]);
+  });
+  return [...p, [162, -8], [171, -2], [182, 0]];
+};
+
 const DRAW = {
   still: trace(`M0 0H20V-58C20-72 31-74 31-88V-108H43V-98H31H43V-88C43-74 54-72 54-58V-44H20H54V-18H20H54V0H20H86C70-12 68-38 84-50C92-56 92-64 87-74H111C106-64 106-56 114-50C130-38 128-12 112 0H86H144C137-3 133-12 133-24H163C163-12 159-3 152 0H144H190V-66H234V-16H190${stick(197)}${stick(207)}${stick(217)}${stick(227)}H234V-8H190H234V0H190V-16V0H278C268-2 262-10 262-20H288V-72H295V-82V-72H302V-20H288H328c6-10 20-2 14 8c-4 6-12 4-16-1C322-6 318-1 312 0H278H350`),
   park: trace('M0 0H38C42-10 42-26 40-38C22-34 8-44 14-58C4-70 14-88 30-86C36-104 62-104 66-88C84-90 92-70 80-60C86-44 68-34 52-40C50-26 50-10 54 0H38H106V-22H98L102-44H154L156-33H100H156L158-22H98H150V0H106H176'),
   box: grow(trace('M0 0H20V-48L38-66H96L78-48H49L67-66L49-48V-38V-48H20H78V0H20H78L96-16V-66V-16L78 0H116'), 1.25),
   bee: grow(trace('M0 0C30 0 46-8 54-32C60-52 40-60 36-46C32-28 66-34 86-52C88-40 100-34 116-34C130-34 144-40 147-52C147-56 146-59 144-62C147-74 153-78 158-76C153-78 147-74 144-62C141-66 137-68 133-69L125-71V-34V-71C122-106 84-122 82-104C81-90 104-78 110-70V-34V-70C92-84 66-84 70-72C74-62 98-66 110-70C98-68 88-62 86-52C88-40 100-34 116-34C128-20 150 0 190 0'), 1.1),
   helix: helix(),
+  protein: protein(),
+  // What each answer costs, falling to nothing.
+  zero: trace('M0 0H14V-104H32V0H14H44V-66H62V0H44H74V-38H92V0H74H104V-16H122V0H104H154C138 0 134-14 134-30C134-46 140-60 154-60C168-60 174-46 174-30C174-14 170 0 154 0H188'),
   robot: trace('M0 0H36a9 9 0 1 1 .1 0H76a9 9 0 1 1 .1 0a9 9 0 0 0 0-18H92V-54H62V-60H76V-88H57V-100a3 3 0 1 1 .1 0V-88H48V-77a3 3 0 1 0 .1 0V-88H66V-77a3 3 0 1 0 .1 0V-88H36V-60H50V-54H20V-18H92C102-18 100 0 110 0H126'),
   boulder: grow(trace('M0 0H20L36-7.600L43-23L52-38L61-29L56-17L61-29L52-38L64-56L81-62L64-56L66-61a6.500 6.500 0 1 1 .1 0L64-56L52-38L61-29L56-17L36-7.600L112-43.900A22 22 0 1 1 112.100-44L146-60C164-68 170-10 200 0H214'), 1.3),
   pencil: grow(trace('M0 0C14 0 14-26 24-26C34-26 22 0 34 0C46 0 44-20 54-20C62-20 54 0 66 0C76 0 76-14 84-14C90-14 84 0 96 0L99.400-17.100L134.800-68L146.200-60L134.800-68L141.600-77.800C146-84 157-76 153-69.800L110.800-9.100L99.400-17.100L110.800-9.100L96 0H170'), 1.15),
