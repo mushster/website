@@ -50,10 +50,17 @@ ul { list-style: none; padding: 0; }
 li a { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
 li i { font-style: normal; color: var(--soft); }
 li a.k { text-decoration: none; }
+.page p:has(.k) { color: var(--soft); }
 .page h2 { display: flex; justify-content: space-between; gap: 16px; }
-.page time, .page .home { color: var(--soft); }
-.page .home { display: inline-block; margin-top: 32px; padding-block: 8px; transition: color 160ms; }
-.page .home:hover { color: var(--ink); }
+.page time, .home, .out { color: var(--soft); }
+/* In on the left, out on the right. */
+.foot { display: flex; justify-content: space-between; gap: 24px; margin-top: 32px; }
+.foot span { display: grid; justify-items: end; }
+.home, .out { padding-block: 8px; transition: color 160ms; }
+.home:hover, .out:hover, .out.on { color: var(--ink); }
+.out { font-variant-numeric: lining-nums; }
+#p-elsewhere li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+#p-elsewhere .out { padding-block: 3px; }
 @media (max-width: 600px) { :root { --table: 176px; } body { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 </style>
@@ -71,19 +78,28 @@ li a.k { text-decoration: none; }
 <button type="button" id="candle" aria-label="Candle: dark mode"></button>
 <main>
   <h1><a href="#home">Aryan Musharaf</a></h1>
+  <!-- Every link in these paragraphs opens a page of this site. Ways out live on those pages, at the
+       right edge, written as an address (class "out"). -->
   <div id="index">
-    <p>I do engineering things at <a class="k" data-d="park" href="https://www.hanoverpark.com" target="_blank" rel="noopener">Hanover Park</a>. I studied computer science at <span class="k" data-d="bee">Georgia Tech</span>, where I worked on <span class="k" data-d="helix">machine learning for biology</span> and on <span class="k" data-d="robot">decision making for autonomous robots</span>. In the past I have also worked on partner integrations at <span class="k" data-d="box">Box</span>.</p>
-    <p>I think most <a class="k" data-d="book" href="#questions">questions</a> you could have in life have been asked and answered many times before. I’m reading <a class="k" data-d="fish" href="https://www.goodreads.com/book/show/54776136-what-s-good" target="_blank" rel="noopener">What’s Good?</a> and <a class="k" data-d="faces" href="https://www.goodreads.com/book/show/144407855-how-to-know-a-person" target="_blank" rel="noopener">How to Know a Person</a>, and the rest are <a class="k" data-d="shelf" href="#books">on the shelf</a>. I have written down my <a class="k" data-d="boulder" href="#superpowers">superpowers</a> and some <a class="k" data-d="pencil" href="#notes-to-me">notes to me</a>.</p>
+    <p>I do engineering things at <a class="k" data-d="park" href="#hanover-park">Hanover Park</a>. I studied computer science at <a class="k" data-d="bee" href="#georgia-tech">Georgia Tech</a>, where I worked on <a class="k" data-d="helix" href="#biology">machine learning for biology</a> and on <a class="k" data-d="robot" href="#robots">decision making for autonomous robots</a>. In the past I have also worked on partner integrations at <a class="k" data-d="box" href="#box">Box</a>.</p>
+    <p>I think most <a class="k" data-d="book" href="#questions">questions</a> you could have in life have been asked and answered many times before. I’m reading <a class="k" data-d="fish" href="#whats-good">What’s Good?</a> and <a class="k" data-d="faces" href="#how-to-know-a-person">How to Know a Person</a>, and the rest are <a class="k" data-d="shelf" href="#books">on the shelf</a>. I have written down my <a class="k" data-d="boulder" href="#superpowers">superpowers</a> and some <a class="k" data-d="pencil" href="#notes-to-me">notes to me</a>.</p>
     <p>One day I hope to <a class="k" data-d="apple" href="#teaching">teach</a>. Until then: what is <a class="k" data-d="brain" href="#brain">the brain</a>, really, and can we prove that <a class="k" data-d="moth" href="#soul">a soul</a> exists?</p>
-    <p>You can find me on <a class="k" data-d="x" href="https://x.com/aryanmusharaf" target="_blank" rel="noopener">X</a>, <a class="k" data-d="chain" href="https://linkedin.com/in/aryanmusharaf" target="_blank" rel="noopener">LinkedIn</a> and <a class="k" data-d="cat" href="https://github.com/mushster" target="_blank" rel="noopener">GitHub</a>, or write to me by <a class="k" data-d="letter" href="mailto:aryanmusharaf11@gmail.com">email</a>.</p>
+    <p>You can also find me <a class="k" data-d="sign" href="#elsewhere">elsewhere</a>.</p>
   </div>
-  <div class="page" id="p-superpowers" data-d="boulder"><h2>Superpowers <time datetime="2026-11-13">November 2026</time></h2><p>Just do it.</p><p>Just start.</p><p>Keep doing it.</p><p>Believe.</p><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-notes-to-me" data-d="pencil"><h2>Notes to me <time datetime="2026-11-13">November 2026</time></h2><p>Humans are spectacular because we wield tools. Internalize the fact that everything is a tool. Pick up sonder or anger or longing when you need it, and put it down before you are consumed.</p><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-questions" data-d="book"><p>I try to spend a lot of my free time reading. I think most questions you could have in life have been asked and answered many times before, and I try to find answers of my own whether it’s in history books, biographies, fiction, or even academic papers/textbooks.</p><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-books" data-d="shelf"><ul id="rows"></ul><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-teaching" data-d="apple"><p>One day I hope to teach when I am able. Few things are more beautiful than helping impart knowledge to someone that is hungry for it.</p><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-brain" data-d="brain"><p>What is the brain, really? Are we just functions generated by hundreds of years of evolution, fine-tuned by our lived experience?</p><a class="home" href="#home">Back</a></div>
-  <div class="page" id="p-soul" data-d="moth"><p>I have always believed in the existence of a soul, something more than our base instincts. Can we rigorously prove that such a thing exists?</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-hanover-park" data-d="park"><p>I do engineering things at Hanover Park.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.hanoverpark.com" target="_blank" rel="noopener">hanoverpark.com</a></span></div></div>
+  <div class="page" id="p-georgia-tech" data-d="bee"><p>I studied computer science at Georgia Tech, where I worked on <a class="k" data-d="helix" href="#biology">machine learning for biology</a> and on <a class="k" data-d="robot" href="#robots">decision making for autonomous robots</a>.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.gatech.edu" target="_blank" rel="noopener">gatech.edu</a></span></div></div>
+  <div class="page" id="p-biology" data-d="helix"><p>I studied the applications of machine learning methods to science, focusing on biological contexts, with Amirali Aghazadeh.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://amirmohan.github.io/" target="_blank" rel="noopener">amirmohan.github.io</a></span></div></div>
+  <div class="page" id="p-robots" data-d="robot"><p>I worked on decision making for autonomous robots with Ye Zhao.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.me.gatech.edu/faculty/zhao" target="_blank" rel="noopener">me.gatech.edu</a></span></div></div>
+  <div class="page" id="p-box" data-d="box"><p>I worked on partner integrations at Box, where I designed and built cloud recordings for Box’s Zoom integration.</p><div class="foot"><a class="home" href="#home">Back</a><span><a class="out" href="https://www.box.com/partners/zoom" target="_blank" rel="noopener">box.com</a></span></div></div>
+  <div class="page" id="p-questions" data-d="book"><p>I try to spend a lot of my free time reading. I think most questions you could have in life have been asked and answered many times before, and I try to find answers of my own whether it’s in history books, biographies, fiction, or even academic papers/textbooks.</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-books" data-d="shelf"><ul id="rows"></ul><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-book"><h2></h2><p></p><div class="foot"><a class="home" href="#books">Back</a><span><a class="out" target="_blank" rel="noopener">goodreads.com</a></span></div></div>
+  <div class="page" id="p-superpowers" data-d="boulder"><h2>Superpowers <time datetime="2026-11-13">November 2026</time></h2><p>Just do it.</p><p>Just start.</p><p>Keep doing it.</p><p>Believe.</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-notes-to-me" data-d="pencil"><h2>Notes to me <time datetime="2026-11-13">November 2026</time></h2><p>Humans are spectacular because we wield tools. Internalize the fact that everything is a tool. Pick up sonder or anger or longing when you need it, and put it down before you are consumed.</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-teaching" data-d="apple"><p>One day I hope to teach when I am able. Few things are more beautiful than helping impart knowledge to someone that is hungry for it.</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-brain" data-d="brain"><p>What is the brain, really? Are we just functions generated by hundreds of years of evolution, fine-tuned by our lived experience?</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-soul" data-d="moth"><p>I have always believed in the existence of a soul, something more than our base instincts. Can we rigorously prove that such a thing exists?</p><div class="foot"><a class="home" href="#home">Back</a></div></div>
+  <div class="page" id="p-elsewhere" data-d="sign"><ul><li><span>X</span><a class="out" data-d="x" href="https://x.com/aryanmusharaf" target="_blank" rel="noopener">x.com/aryanmusharaf</a></li><li><span>LinkedIn</span><a class="out" data-d="chain" href="https://linkedin.com/in/aryanmusharaf" target="_blank" rel="noopener">linkedin.com/in/aryanmusharaf</a></li><li><span>GitHub</span><a class="out" data-d="cat" href="https://github.com/mushster" target="_blank" rel="noopener">github.com/mushster</a></li><li><span>Email</span><a class="out" data-d="letter" href="mailto:aryanmusharaf11@gmail.com">aryanmusharaf11@gmail.com</a></li></ul><div class="foot"><a class="home" href="#home">Back</a></div></div>
 </main>
 <script>
 {
@@ -138,6 +154,7 @@ const DRAW = {
   x: trace('M0 0H16L70-74L43-37L16-74L43-37L70 0H86'),
   chain: trace('M0 0H36H62a17 17 0 0 0 0-34H36a17 17 0 0 0 0 34H88H114a17 17 0 0 0 0-34H88a17 17 0 0 0 0 34H140H166a17 17 0 0 0 0-34H140a17 17 0 0 0 0 34H202'),
   cat: grow(trace('M0 0H34C22-20 30-50 44-58C36-66 36-78 38-94L50-85C56-88 64-88 70-85L82-94C84-78 84-66 76-58C90-50 98-20 86 0H34H86C108 0 118-14 110-28C104-37 94-30 100-22C94-30 104-37 110-28C118-14 108 0 86 0H134'), 1.1),
+  sign: trace('M0 0H50V-46H22L10-57L22-68H50V-76H42V-100H94L107-88L94-76H50H58V-68H66V-46H50H58V0H50H116'),
   letter: trace('M0 0H20V-64H116V0H20V-64L68-26L116-64V0H136'),
   infinity: trace('M0 0H36C8 0 8-44 36-44C62-44 74 0 100 0C128 0 128-44 100-44C74-44 62 0 36 0H136'),
   lambda: trace('M0 0H16L40-46L22-84C19-90 12-90 8-85C12-90 19-90 22-84L40-46L64 0H80'),
@@ -148,8 +165,8 @@ const DRAW = {
 };
 
 /* The shelf. Add a book by adding a line here: newest first. Only title and by are needed.
-   now: you are reading it, so it is marked in the list. href: where the title goes (a Goodreads
-   search if left out). cover: the name of any drawing above, shown when the book faces out. */
+   now: you are reading it, so it is marked in the list. note: a line or two of your own for its page.
+   href: its Goodreads page (a search if left out). cover: the name of any drawing above, shown when the book faces out. */
 const BOOKS = [
   { title: 'What’s Good?', by: 'Peter Hoffman', cover: 'fish', now: true, href: 'https://www.goodreads.com/book/show/54776136-what-s-good' },
   { title: 'How to Know a Person', by: 'David Brooks', cover: 'faces', now: true, href: 'https://www.goodreads.com/book/show/144407855-how-to-know-a-person' },
@@ -215,11 +232,12 @@ const WICK = [295, -84];
 let W = innerWidth, Y = 0, page = null, shown = 'still', at = null;
 let from = null, to = null, now = new Float32Array(N * 2), t0 = 0, raf = 0, plucks = [];
 
+// What’s Good? lives at #whats-good.
+for (const b of BOOKS) b.slug = b.title.normalize('NFD').replace(/[\u0300-\u036f’'?]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const list = document.getElementById('rows');
 list.replaceChildren(...BOOKS.map((b, i) => {
   const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span'), by = document.createElement('i');
-  a.className = 'k'; a.dataset.b = i; a.target = '_blank'; a.rel = 'noopener';
-  a.href = b.href || `https://www.goodreads.com/search?q=${encodeURIComponent(`${b.title} ${b.by}`)}`;
+  a.className = 'k'; a.dataset.b = i; a.href = `#${b.slug}`;
   by.textContent = `, ${b.by}`; t.append(b.title, by); a.append(t);
   if (b.now) { const n = document.createElement('i'); n.textContent = 'now'; a.append(n); }
   li.append(a); return li;
@@ -287,38 +305,44 @@ const draw = (name, centre = null, jump = false) => {
 };
 
 // Point at a word and the line draws it, standing over that word.
-const words = [...document.querySelectorAll('.k')];
-let rest = 0;
+const words = [...document.querySelectorAll('.k, .out')];
+let rest = 0, tour = 0, book = -1, via = null;
 const over = (el) => { const r = el.getClientRects()[0]; return r.left + r.width / 2; };
+// What the line shows when nothing is pointed at, and where.
+const pose = () => {
+  if (!page) return ['still', null];
+  if (book >= 0) return [`shelf${book}`, null];
+  const d = page.dataset.d, w = DRAW[d];
+  return d === 'shelf' ? [d, null] : [d, main.getBoundingClientRect().left + w[w.length - 1][0] / 2 - 14];
+};
 const point = (el) => {
   clearTimeout(rest);
   words.forEach((w) => w.classList.toggle('on', w === el));
-  body.classList.toggle('pointing', !!el);
-  const onShelf = page && page.dataset.d === 'shelf';
-  if (el && el.dataset.b) { if (shown !== `shelf${el.dataset.b}`) draw(`shelf${el.dataset.b}`, null); }
-  else if (el) { if (shown !== el.dataset.d) draw(el.dataset.d, over(el)); }
-  else if (onShelf) { if (shown !== 'shelf') draw('shelf'); }
-  else if (!page && shown !== 'still') draw('still');
+  body.classList.toggle('pointing', !!el && el.matches('.k'));
+  const [name, x] = !el ? pose()
+    : el.dataset.b ? [`shelf${el.dataset.b}`, null]
+    : el.dataset.d ? [el.dataset.d, over(el)]
+    : [pose()[0], W]; // a way out: the drawing heads for the edge of the page
+  if (shown !== name || at !== x) draw(name, x);
 };
 const leave = () => { clearTimeout(rest); rest = setTimeout(point, 240, null); };
-let tour = 0;
 words.forEach((el) => {
   el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearInterval(tour); point(el); } });
   el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
   el.addEventListener('focus', () => { if (el.matches(':focus-visible')) point(el); });
   el.addEventListener('blur', leave);
-  el.addEventListener('click', () => { clearInterval(tour); point(el); });
+  el.addEventListener('click', () => { clearInterval(tour); if (el.matches('.k')) via = location.hash.slice(1); });
 });
 
 // With no pointer to follow, the line walks through the words once by itself. A tap anywhere stops it.
 const walk = () => {
   clearInterval(tour);
-  if (!touch.matches || calm.matches || (page && page.dataset.d !== 'shelf')) return;
-  const words = [...document.querySelectorAll(page ? '#rows .k' : '#index .k')];
+  const stops = [...document.querySelectorAll(page ? '.page.on li :is(.k, .out)' : '#index .k')];
+  if (!touch.matches || calm.matches || !stops.length) return;
   let i = 0;
-  tour = setInterval(() => { point(words[i] || null); if (i++ >= words.length) clearInterval(tour); }, 2300);
+  tour = setInterval(() => { point(stops[i] || null); if (i++ >= stops.length) clearInterval(tour); }, 2300);
 };
-addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { clearInterval(tour); if (!e.target.closest('.k')) point(null); } });
+addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { clearInterval(tour); if (!e.target.closest('.k, .out')) point(null); } });
 
 // Cross the line with the pointer and it hums like a string.
 let py = null;
@@ -337,20 +361,29 @@ candle.addEventListener('click', () => {
 });
 
 const show = (first) => {
-  page = document.getElementById(`p-${location.hash.slice(1)}`);
+  const slug = location.hash.slice(1);
+  book = BOOKS.findIndex((b) => b.slug === slug);
+  page = document.getElementById(book < 0 ? `p-${slug}` : 'p-book');
+  if (book >= 0) {
+    const b = BOOKS[book], [h, p] = page.children;
+    h.textContent = b.title; h.append(Object.assign(document.createElement('time'), { textContent: b.now ? 'now' : '' }));
+    p.textContent = b.note ? `${b.by}. ${b.note}` : b.by;
+    page.querySelector('.out').href = b.href || `https://www.goodreads.com/search?q=${encodeURIComponent(`${b.title} ${b.by}`)}`;
+  }
   document.getElementById('index').classList.toggle('on', !page);
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p === page));
+  // Back leads to the page whose link you followed here.
+  if (page && via !== null) page.querySelector('.home').href = `#${via || 'home'}`;
+  via = null;
   clearTimeout(rest); clearInterval(tour);
   words.forEach((w) => w.classList.remove('on')); body.classList.remove('pointing');
   scrollTo(0, 0);
-  if (page && page.dataset.d === 'shelf') { draw('shelf', null, first); walk(); }
-  else if (page) { const w = DRAW[page.dataset.d]; draw(page.dataset.d, main.getBoundingClientRect().left + w[w.length - 1][0] / 2 - 14, first); }
-  else { draw('still', null, first); walk(); }
+  draw(...pose(), first); walk();
 };
 const measure = () => { W = root.clientWidth; Y = stage.getBoundingClientRect().height - .5; };
 addEventListener('hashchange', () => show(false));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && page) location.hash = 'home'; });
-addEventListener('resize', () => { const w = W; measure(); if (w !== W) { if (page) show(true); else { point(null); draw('still', null, true); } } else draw(shown, at, true); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && page) page.querySelector('.home').click(); });
+addEventListener('resize', () => { const w = W; measure(); if (w !== W) { point(null); draw(...pose(), true); } else draw(shown, at, true); });
 
 measure();
 show(true);
