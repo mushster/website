@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One line</title>
+<meta name="claude:search" content="A personal site drawn with one unbroken line. A thin line crosses the page and rests as a still life of wine, sake, matches and a candle. Pointing at words in the short biography below makes the line redraw itself as a bee, a fish, an envelope and more. Lighting the candle turns the page dark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&display=swap">
+<style>
+:root { color-scheme: light; --bg: #fdfdfc; --ink: #141312; --soft: #77736e; --glow: transparent; --table: clamp(170px, 27vh, 260px); }
+:root[data-theme=dark] { color-scheme: dark; --bg: #131210; --ink: #f3eee7; --soft: #978f85; --glow: rgba(255, 164, 74, .13); }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html, body { overflow-x: clip; }
+body {
+  position: relative; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--soft);
+  font: 400 20px/1.42 "Fanwood Text", "Iowan Old Style", Georgia, serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+/* Candlelight, centred on the flame; the script keeps --fx and --fy on it. */
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--fx, 50%) var(--fy, 100px), var(--glow), transparent); }
+a, button { font: inherit; color: inherit; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 4px; border-radius: 3px; }
+::selection { background: var(--ink); color: var(--bg); }
+
+#stage { position: absolute; left: 0; top: 0; width: 100%; height: var(--table); overflow: visible; pointer-events: none; }
+#line { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+#flame { transform-box: fill-box; transform-origin: 50% 100%; scale: 0; transition: scale 160ms; }
+#flame path { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 2.6s ease-in-out infinite; }
+.lit #flame { scale: 1; transition: scale 420ms cubic-bezier(.22, 1, .36, 1); }
+@keyframes flicker { 0%, 100% { transform: none; } 22% { transform: skewX(3deg) scaleY(1.08); } 41% { transform: skewX(-4deg) scaleY(.94); } 63% { transform: skewX(2deg) scaleY(1.05); } 82% { transform: skewX(-2deg) scaleY(.98); } }
+#candle { position: absolute; z-index: 1; width: 84px; height: 118px; translate: -50% 0; }
+
+main { width: min(560px, 100% - 48px); margin: 0 auto; padding: calc(var(--table) + 34px) 0 96px; }
+h1, h2 { font: inherit; }
+h1, h2, .k, .page p { color: var(--ink); }
+p + p, h2 + p, #index > :first-child, .page > :first-child { margin-top: 20px; }
+p { text-wrap: pretty; }
+.k { transition: color 220ms; }
+a.k { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 220ms, text-decoration-color 220ms; }
+a.k.on { text-decoration-color: currentColor; }
+/* While the line is drawing one thing, the rest of the words step back. */
+.pointing .k:not(.on), .pointing h1 { color: var(--soft); }
+h1 { transition: color 220ms; }
+.page { display: none; }
+.page.on, #index.on { display: block; animation: in 420ms ease-out; }
+#index { display: none; }
+@keyframes in { from { opacity: 0; } }
+.page h2 { display: flex; justify-content: space-between; gap: 16px; }
+.page time, .page .home { color: var(--soft); }
+.page .home { display: inline-block; margin-top: 32px; padding-block: 8px; transition: color 160ms; }
+.page .home:hover { color: var(--ink); }
+@media (max-width: 600px) { :root { --table: 176px; } body { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
+</style>
+<script>
+// Before first paint: a saved choice, then the frame's theme, then the system's.
+{
+  let t; try { t = localStorage.getItem('candle'); } catch {}
+  const r = document.documentElement;
+  r.dataset.theme = t || r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+</script>
+</head>
+<body>
+<svg id="stage" aria-hidden="true"><path id="line"/><g id="flame"><path fill="#ff9d3c" d="M0-24C1-17 8-13 8-6.500A8 8 0 0 1-8-6.500C-8-13-1-17 0-24Z"/><path fill="#ffe3a6" d="M0-13C.5-9.500 3.800-7.500 3.800-4A3.800 3.800 0 0 1-3.800-4C-3.800-7.500-.5-9.500 0-13Z"/></g></svg>
+<button type="button" id="candle" aria-label="Candle: dark mode"></button>
+<main>
+  <h1><a href="#home">Aryan Musharaf</a></h1>
+  <div id="index">
+    <p>I do engineering things at <a class="k" data-d="park" href="https://www.hanoverpark.com" target="_blank" rel="noopener">Hanover Park</a>. I studied computer science at <span class="k" data-d="bee">Georgia Tech</span>, where I worked on <span class="k" data-d="helix">machine learning for biology</span> and on <span class="k" data-d="robot">decision making for autonomous robots</span>. In the past I have also worked on partner integrations at <span class="k" data-d="box">Box</span>.</p>
+    <p>I think most <a class="k" data-d="book" href="#questions">questions</a> you could have in life have been asked and answered many times before. I’m reading <a class="k" data-d="fish" href="https://www.goodreads.com/book/show/54776136-what-s-good" target="_blank" rel="noopener">What’s Good?</a> and <a class="k" data-d="faces" href="https://www.goodreads.com/book/show/144407855-how-to-know-a-person" target="_blank" rel="noopener">How to Know a Person</a>. I have written down my <a class="k" data-d="boulder" href="#superpowers">superpowers</a> and some <a class="k" data-d="pencil" href="#notes-to-me">notes to me</a>.</p>
+    <p>One day I hope to <a class="k" data-d="apple" href="#teaching">teach</a>. Until then: what is <a class="k" data-d="brain" href="#brain">the brain</a>, really, and can we prove that <a class="k" data-d="moth" href="#soul">a soul</a> exists?</p>
+    <p>You can find me on <a class="k" data-d="x" href="https://x.com/aryanmusharaf" target="_blank" rel="noopener">X</a>, <a class="k" data-d="chain" href="https://linkedin.com/in/aryanmusharaf" target="_blank" rel="noopener">LinkedIn</a> and <a class="k" data-d="cat" href="https://github.com/mushster" target="_blank" rel="noopener">GitHub</a>, or write to me by <a class="k" data-d="letter" href="mailto:aryanmusharaf11@gmail.com">email</a>.</p>
+  </div>
+  <div class="page" id="p-superpowers" data-d="boulder"><h2>Superpowers <time datetime="2026-11-13">November 2026</time></h2><p>Just do it.</p><p>Just start.</p><p>Keep doing it.</p><p>Believe.</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-notes-to-me" data-d="pencil"><h2>Notes to me <time datetime="2026-11-13">November 2026</time></h2><p>Humans are spectacular because we wield tools. Internalize the fact that everything is a tool. Pick up sonder or anger or longing when you need it, and put it down before you are consumed.</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-questions" data-d="book"><p>I try to spend a lot of my free time reading. I think most questions you could have in life have been asked and answered many times before, and I try to find answers of my own whether it’s in history books, biographies, fiction, or even academic papers/textbooks.</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-teaching" data-d="apple"><p>One day I hope to teach when I am able. Few things are more beautiful than helping impart knowledge to someone that is hungry for it.</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-brain" data-d="brain"><p>What is the brain, really? Are we just functions generated by hundreds of years of evolution, fine-tuned by our lived experience?</p><a class="home" href="#home">Back</a></div>
+  <div class="page" id="p-soul" data-d="moth"><p>I have always believed in the existence of a soul, something more than our base instincts. Can we rigorously prove that such a thing exists?</p><a class="home" href="#home">Back</a></div>
+</main>
+<script>
+{
+// Every drawing is one stroke that starts and ends on the table line (y = 0, up is negative).
+// Where a pen would have to lift, it goes back over its own line instead.
+const pen = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+const trace = (d, step = 1.5) => {
+  pen.setAttribute('d', d);
+  const L = pen.getTotalLength(), n = Math.ceil(L / step), out = [];
+  for (let i = 0; i <= n; i++) { const p = pen.getPointAtLength((L * i) / n); out.push([p.x, p.y]); }
+  return out;
+};
+const back = (p) => [...p].reverse();
+const mirror = (p) => { const w = 2 * p[p.length - 1][0]; return [...p, ...back(p).map(([x, y]) => [w - x, y])]; };
+const grow = (p, k) => p.map(([x, y]) => [x * k, y * k]);
+
+const helix = () => {
+  const w = 190, y = (x, s) => -44 - s * 26 * Math.sin((x - 20) / 24) * Math.min(1, (x - 14) / 12, (w - 14 - x) / 12);
+  const p = [[0, 0], [8, -6], [14, -20]], a = [], b = [];
+  for (let x = 20; x <= w - 20; x += 1.5) { a.push([x, y(x, 1)]); b.push([x, y(x, -1)]); }
+  const rungs = [];
+  a.forEach((q, i) => { rungs.push(q); if (i % 8 === 4 && Math.abs(q[1] - b[i][1]) > 14) for (let k = 0; k <= 12; k++) { const t = 1 - Math.abs(1 - k / 6); rungs.push([q[0], q[1] + (b[i][1] - q[1]) * t]); } });
+  return [...p, ...a, ...back(b), ...rungs, [w - 14, -20], [w - 8, -6], [w, 0]];
+};
+const thought = () => {
+  const f = trace('M36-99C28-92 22-84 25-73C29-60 48-58 56-68C62-78 54-90 43-87C33-84 34-71 43-71C50-71 50-80 44-79');
+  return [...trace('M0 0H14C20-14 22-24 16-36C2-54 4-94 36-99'), ...f, ...back(f), ...trace('M36-99C58-101 68-88 68-74C67-70 68-67 70-63L78-51C78-48 74-47 71-47C72-44 76-42 75-40C74-38 72-38 71-37C75-36 76-33 72-31C71-28 73-24 68-21C62-18 54-20 50-20C48-12 50-6 56 0H72')];
+};
+const stick = (x) => `H${x}V-40a3 4 0 1 1 .1 0V-16`;
+
+const DRAW = {
+  still: trace(`M0 0H20V-58C20-72 31-74 31-88V-108H43V-98H31H43V-88C43-74 54-72 54-58V-44H20H54V-18H20H54V0H20H86C70-12 68-38 84-50C92-56 92-64 87-74H111C106-64 106-56 114-50C130-38 128-12 112 0H86H144C137-3 133-12 133-24H163C163-12 159-3 152 0H144H190V-66H234V-16H190${stick(197)}${stick(207)}${stick(217)}${stick(227)}H234V-8H190H234V0H190V-16V0H278C268-2 262-10 262-20H288V-72H295V-82V-72H302V-20H288H328c6-10 20-2 14 8c-4 6-12 4-16-1C322-6 318-1 312 0H278H350`),
+  park: trace('M0 0H38C42-10 42-26 40-38C22-34 8-44 14-58C4-70 14-88 30-86C36-104 62-104 66-88C84-90 92-70 80-60C86-44 68-34 52-40C50-26 50-10 54 0H38H106V-22H98L102-44H154L156-33H100H156L158-22H98H150V0H106H176'),
+  box: grow(trace('M0 0H20V-48L38-66H96L78-48H49L67-66L49-48V-38V-48H20H78V0H20H78L96-16V-66V-16L78 0H116'), 1.25),
+  bee: grow(trace('M0 0C30 0 46-8 54-32C60-52 40-60 36-46C32-28 66-34 86-52C88-40 100-34 116-34C130-34 144-40 147-52C147-56 146-59 144-62C147-74 153-78 158-76C153-78 147-74 144-62C141-66 137-68 133-69L125-71V-34V-71C122-106 84-122 82-104C81-90 104-78 110-70V-34V-70C92-84 66-84 70-72C74-62 98-66 110-70C98-68 88-62 86-52C88-40 100-34 116-34C128-20 150 0 190 0'), 1.1),
+  helix: helix(),
+  robot: trace('M0 0H36a9 9 0 1 1 .1 0H76a9 9 0 1 1 .1 0a9 9 0 0 0 0-18H92V-54H62V-60H76V-88H57V-100a3 3 0 1 1 .1 0V-88H48V-77a3 3 0 1 0 .1 0V-88H66V-77a3 3 0 1 0 .1 0V-88H36V-60H50V-54H20V-18H92C102-18 100 0 110 0H126'),
+  boulder: grow(trace('M0 0H20L36-7.600L43-23L52-38L61-29L56-17L61-29L52-38L64-56L81-62L64-56L66-61a6.500 6.500 0 1 1 .1 0L64-56L52-38L61-29L56-17L36-7.600L112-43.900A22 22 0 1 1 112.100-44L146-60C164-68 170-10 200 0H214'), 1.3),
+  pencil: grow(trace('M0 0C14 0 14-26 24-26C34-26 22 0 34 0C46 0 44-20 54-20C62-20 54 0 66 0C76 0 76-14 84-14C90-14 84 0 96 0L99.400-17.100L134.800-68L146.200-60L134.800-68L141.600-77.800C146-84 157-76 153-69.800L110.800-9.100L99.400-17.100L110.800-9.100L96 0H170'), 1.15),
+  fish: grow(trace('M0 0C18 0 24-4 30-12C40-26 60-62 94-62C104-62 112-59 119-55V-46a3 3 0 1 0 .1 0V-55C128-49 134-41 139-34C131-20 114-8 98-7C108-22 108-46 100-61C108-46 108-22 98-7C60-6 42-40 30-60C25-44 25-26 30-12C34-4 44 0 60 0H150'), 1.2),
+  faces: mirror(trace('M0 0H14C20-14 22-24 16-36C2-54 4-94 36-99C58-101 68-88 68-74C67-70 68-67 70-63L78-51C78-48 74-47 71-47C72-44 76-42 75-40C74-38 72-38 71-37C75-36 76-33 72-31C71-28 73-24 68-21C62-18 54-20 50-20C48-12 50-6 56 0H94')),
+  book: mirror(trace('M0 0H8L20-58C42-70 66-66 78-54V-42C64-54 44-56 30-51C44-56 64-54 78-42V-30C62-42 42-44 27-39C42-44 62-42 78-30V-18C60-30 40-32 25-27C40-32 60-30 78-18V0C60-14 34-16 8 0C34-16 60-14 78 0')),
+  apple: grow(trace('M0 0H44C20 2 14-20 18-40C22-62 44-60 54-52C55-58 56-60 57-64C66-82 82-80 86-74C80-62 66-60 57-64C58-68 59-72 63-78C59-72 56-60 54-52C66-60 88-62 92-40C94-20 86 2 64 0C58-3 50-3 44 0H110'), 1.25),
+  brain: grow(thought(), 1.1),
+  moth: mirror(trace('M0 0C40 0 78-2 80-26C60-12 38-20 45-36C50-47 68-46 80-50C60-58 22-62 25-88C28-108 68-98 80-62V-70C79-84 72-94 63-98C72-94 79-84 80-70')),
+  x: trace('M0 0H16L70-74L43-37L16-74L43-37L70 0H86'),
+  chain: trace('M0 0H36H62a17 17 0 0 0 0-34H36a17 17 0 0 0 0 34H88H114a17 17 0 0 0 0-34H88a17 17 0 0 0 0 34H140H166a17 17 0 0 0 0-34H140a17 17 0 0 0 0 34H202'),
+  cat: grow(trace('M0 0H34C22-20 30-50 44-58C36-66 36-78 38-94L50-85C56-88 64-88 70-85L82-94C84-78 84-66 76-58C90-50 98-20 86 0H34H86C108 0 118-14 110-28C104-37 94-30 100-22C94-30 104-37 110-28C118-14 108 0 86 0H134'), 1.1),
+  letter: trace('M0 0H20V-64H116V0H20V-64L68-26L116-64V0H136'),
+};
+
+const root = document.documentElement, body = document.body, main = document.querySelector('main');
+const line = document.getElementById('line'), flame = document.getElementById('flame'), candle = document.getElementById('candle'), stage = document.getElementById('stage');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(hover: none)');
+const N = 1400, FLAT = 70, TIME = 820, WAVE = 260; // points in the line, points each side of a drawing, ms per point, ms from first to last
+const WICK = [295, -84];
+
+let W = innerWidth, Y = 0, page = null, shown = 'still', at = null;
+let from = null, to = null, now = new Float32Array(N * 2), t0 = 0, raf = 0, plucks = [];
+
+// The whole line for one drawing: flat to it, the drawing itself, flat to the far edge.
+const lay = (name, centre) => {
+  const p = DRAW[name], w = p[p.length - 1][0], left = main.getBoundingClientRect().left;
+  const x0 = centre == null ? Math.min(left - 20, W - w) : Math.max(6, Math.min(W - w - 6, centre - w / 2));
+  const o = new Float32Array(N * 2), M = N - 2 * FLAT;
+  for (let i = 0; i < FLAT; i++) {
+    o[2 * i] = -20 + ((x0 + 20) * i) / FLAT;
+    o[2 * (N - 1 - i)] = W + 20 - ((W + 20 - x0 - w) * i) / FLAT;
+  }
+  for (let i = 0; i < M; i++) {
+    const f = (i / (M - 1)) * (p.length - 1), a = Math.floor(f), b = Math.min(a + 1, p.length - 1), k = f - a;
+    o[2 * (FLAT + i)] = x0 + p[a][0] + (p[b][0] - p[a][0]) * k;
+    o[2 * (FLAT + i) + 1] = p[a][1] + (p[b][1] - p[a][1]) * k;
+  }
+  if (name === 'still') {
+    const x = x0 + WICK[0];
+    flame.setAttribute('transform', `translate(${x} ${Y + WICK[1] + 3})`);
+    candle.style.left = `${x + 8}px`; candle.style.top = `${Y - 114}px`;
+    root.style.setProperty('--fx', `${x}px`); root.style.setProperty('--fy', `${Y + WICK[1] - 8}px`);
+  }
+  return o;
+};
+
+const ease = (p) => 1 - (1 - p) ** 3.5;
+const frame = (t) => {
+  const el = t - t0, done = el >= TIME + WAVE;
+  for (let i = 0; i < N; i++) {
+    const k = done ? 1 : ease(Math.max(0, Math.min(1, (el - (WAVE * i) / N) / TIME)));
+    now[2 * i] = from[2 * i] + (to[2 * i] - from[2 * i]) * k;
+    now[2 * i + 1] = from[2 * i + 1] + (to[2 * i + 1] - from[2 * i + 1]) * k;
+  }
+  plucks = plucks.filter((q) => t - q.t < 1100);
+  let d = '';
+  for (let i = 0; i < N; i++) {
+    const x = now[2 * i]; let y = now[2 * i + 1];
+    for (const q of plucks) y += q.a * Math.exp(-(((x - q.x) / 90) ** 2)) * Math.cos((t - q.t) * .034) * Math.exp((q.t - t) / 230);
+    d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(Y + y).toFixed(1)}`;
+  }
+  line.setAttribute('d', d);
+  root.classList.toggle('lit', root.dataset.theme === 'dark' && shown === 'still' && done);
+  raf = done && !plucks.length ? 0 : requestAnimationFrame(frame);
+};
+const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+const draw = (name, centre = null, jump = false) => {
+  shown = name; at = centre; candle.hidden = name !== 'still';
+  to = lay(name, centre);
+  from = jump || !from ? to.slice() : now.slice();
+  t0 = jump || calm.matches ? -1e6 : performance.now();
+  if (name !== 'still') root.classList.remove('lit');
+  run();
+};
+
+// Point at a word and the line draws it, standing over that word.
+const words = [...document.querySelectorAll('.k')];
+let rest = 0;
+const over = (el) => { const r = el.getClientRects()[0]; return r.left + r.width / 2; };
+const point = (el) => {
+  clearTimeout(rest);
+  words.forEach((w) => w.classList.toggle('on', w === el));
+  body.classList.toggle('pointing', !!el);
+  if (el) { if (shown !== el.dataset.d) draw(el.dataset.d, over(el)); }
+  else if (!page && shown !== 'still') draw('still');
+};
+const leave = () => { clearTimeout(rest); rest = setTimeout(point, 240, null); };
+let tour = 0;
+words.forEach((el) => {
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearInterval(tour); point(el); } });
+  el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave(); });
+  el.addEventListener('focus', () => { if (el.matches(':focus-visible')) point(el); });
+  el.addEventListener('blur', leave);
+  el.addEventListener('click', () => { clearInterval(tour); point(el); });
+});
+
+// With no pointer to follow, the line walks through the words once by itself. A tap anywhere stops it.
+const walk = () => {
+  clearInterval(tour);
+  if (!touch.matches || calm.matches || page) return;
+  let i = 0;
+  tour = setInterval(() => { point(words[i] || null); if (i++ >= words.length) clearInterval(tour); }, 2300);
+};
+addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { clearInterval(tour); if (!e.target.closest('.k')) point(null); } });
+
+// Cross the line with the pointer and it hums like a string.
+let py = null;
+addEventListener('pointermove', (e) => {
+  const y = e.pageY, dy = py == null ? 0 : y - py;
+  if (py != null && !calm.matches && (py - Y) * (y - Y) < 0) {
+    plucks = [...plucks.slice(-3), { x: e.pageX, a: Math.max(-16, Math.min(16, dy * .7)), t: performance.now() }]; run();
+  }
+  py = y;
+});
+
+candle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('candle', root.dataset.theme); } catch {}
+  run();
+});
+
+const show = (first) => {
+  page = document.getElementById(`p-${location.hash.slice(1)}`);
+  document.getElementById('index').classList.toggle('on', !page);
+  document.querySelectorAll('.page').forEach((p) => p.classList.toggle('on', p === page));
+  clearTimeout(rest); clearInterval(tour);
+  words.forEach((w) => w.classList.remove('on')); body.classList.remove('pointing');
+  scrollTo(0, 0);
+  if (page) { const w = DRAW[page.dataset.d]; draw(page.dataset.d, main.getBoundingClientRect().left + w[w.length - 1][0] / 2 - 14, first); }
+  else { draw('still', null, first); walk(); }
+};
+const measure = () => { W = root.clientWidth; Y = stage.getBoundingClientRect().height - .5; };
+addEventListener('hashchange', () => show(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && page) location.hash = 'home'; });
+addEventListener('resize', () => { const w = W; measure(); if (w !== W) { if (page) show(true); else { point(null); draw('still', null, true); } } else draw(shown, at, true); });
+
+measure();
+show(true);
+// The line arrives flat and the still life rises out of it.
+if (!page && !calm.matches) { from = to.map((v, i) => (i % 2 ? 0 : v)); t0 = performance.now() + 250; run(); }
+}
+</script>
+</body>
+</html>
