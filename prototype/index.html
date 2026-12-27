@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aryan Musharaf</title>
+<meta name="claude:search" content="A quiet one-page personal site: a narrow index of work, writing, reading and open questions in small black and grey type. Four tiny line drawings of a wine bottle, sake flask, matchbook and candle stand on the header rule. Lighting the candle turns the page dark. Essays open in place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fdfdfc; --line: #757575; --ink: #111111; --soft: rgba(0, 0, 0, .56); --rule: rgba(0, 0, 0, .13); --glow: transparent;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #121110; --line: #a39b92; --ink: #f1eeea; --soft: rgba(255, 246, 235, .56); --rule: rgba(255, 246, 235, .16); --glow: rgba(255, 170, 80, .10);
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body {
+  position: relative; background: var(--bg); color: var(--ink); min-height: 100vh; min-height: 100dvh;
+  font: 460 14px/20px "Instrument Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.004em;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+}
+/* Candlelight, centred on the flame. */
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(330px circle at calc(50% + min(275px, 50% - 24px) - 12px) 84px, var(--glow), transparent); }
+body.reading::before { display: none; }
+a, button { font: inherit; letter-spacing: inherit; color: inherit; text-decoration: none; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--ink); color: var(--bg); }
+
+main { position: relative; width: min(550px, 100% - 48px); margin: 0 auto; padding: 80px 0 96px; }
+header { position: relative; display: flex; justify-content: space-between; height: 31px; border-bottom: 1px solid var(--rule); }
+h1, h2, h3 { font: inherit; }
+.name { view-transition-name: name; height: 20px; }
+
+/* The still life: everything stands on the header rule. */
+.shelf { position: absolute; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 9px; color: var(--line); view-transition-name: shelf; }
+.shelf svg { display: block; overflow: visible; fill: var(--bg); stroke: currentColor; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.shelf .thing { transform-origin: 50% 100%; transition: transform 500ms var(--ease), color 200ms; }
+.shelf .thing:hover { color: var(--ink); }
+.shelf .wine:hover { transform: rotate(-7deg); }
+.shelf .sake:hover { transform: rotate(9deg); }
+.shelf .book:hover { transform: translateY(-3px); }
+.shelf path, .shelf circle { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 900ms var(--ease) backwards; animation-delay: calc(var(--n) * 110ms + 150ms); }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.candle { position: relative; color: var(--line); transition: color 200ms; }
+.candle:hover { color: var(--ink); }
+.candle::before { content: ""; position: absolute; inset: -14px -12px -10px -12px; }
+.candle svg .flame { fill: #ff9d3c; stroke: none; animation: none; transform-box: fill-box; transform-origin: 50% 100%; scale: 0; transition: scale 380ms var(--ease); }
+.candle svg .core { fill: #ffe3a6; }
+[data-theme=dark] .candle svg .flame { scale: 1; animation: flicker 2.6s ease-in-out infinite; }
+.candle:hover svg .flame { scale: .55; }
+[data-theme=dark] .candle:hover svg .flame { scale: .8; }
+@keyframes flicker { 0%, 100% { transform: skewX(0) scaleY(1); } 22% { transform: skewX(3deg) scaleY(1.08); } 41% { transform: skewX(-4deg) scaleY(.94); } 63% { transform: skewX(2deg) scaleY(1.05); } 82% { transform: skewX(-2deg) scaleY(.98); } }
+
+/* The index: labels in the gutter, one line per thing. */
+section { display: grid; grid-template-columns: 96px minmax(0, 1fr); margin-top: 24px; }
+header + section { margin-top: 29px; }
+h2 { color: var(--soft); padding: 3px 0; }
+ul { list-style: none; padding: 0; }
+.row { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 3px 0; }
+.row i { font-style: normal; color: var(--soft); transition: color 160ms; }
+.row .end { color: var(--soft); white-space: nowrap; flex: none; font-variant-numeric: tabular-nums; }
+a.row:hover .d, button.row:hover .d, .row[aria-expanded=true] .d { color: var(--ink); }
+.sub { padding-inline-start: 16px; position: relative; }
+.sub::before { content: ""; position: absolute; left: 0; top: 3px; width: 7px; height: 10px; border: solid var(--rule); border-width: 0 0 1px 1px; }
+.more { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 420ms var(--ease), opacity 260ms, visibility 0s 420ms; }
+.more > p { overflow: hidden; color: var(--soft); }
+.more > p::after { content: ""; display: block; height: 11px; }
+.row[aria-expanded=true] + .more { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition-delay: 0s; }
+.plus { position: relative; width: 9px; height: 20px; flex: none; color: var(--soft); transition: rotate 420ms var(--ease); }
+.plus::before, .plus::after { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 1px; background: currentColor; }
+.plus::after { rotate: 90deg; }
+[aria-expanded=true] .plus { rotate: 45deg; }
+
+/* An essay: the name steps out to the margin and the title takes its place. */
+article { display: none; }
+.reading article.on { display: block; }
+.reading header { border-color: transparent; }
+.reading section, .reading .shelf { display: none; }
+.reading .name { position: absolute; left: -150px; color: var(--soft); white-space: nowrap; }
+.reading .name:hover { color: var(--ink); }
+article { position: absolute; left: 0; right: 0; top: 80px; padding-bottom: 96px; }
+article .hd { display: flex; justify-content: space-between; margin-bottom: 24px; }
+article h1 { font-weight: 560; }
+article time { color: var(--soft); }
+article p + p { margin-top: 16px; }
+::view-transition-group(*) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(root) { animation-duration: 140ms; }
+::view-transition-new(root) { animation-duration: 420ms; }
+
+@media (max-width: 880px) {
+  .reading .name { position: static; }
+  article { top: 124px; }
+}
+@media (max-width: 600px) {
+  body::before { background-position: 0 -40px; background-repeat: no-repeat; }
+  main { padding-top: 40px; }
+  article { top: 84px; }
+  section { display: block; margin-top: 28px; }
+  h2 { padding-bottom: 8px; }
+  .row { padding: 5px 0; }
+  .two i.c { display: none; }
+  .two .d { display: block; }
+  .two:not(.raw) .d::first-letter { text-transform: uppercase; }
+  .sub::before { top: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+}
+</style>
+<script>
+// Before first paint: a saved choice, then the frame's theme, then the system's.
+{
+  let t; try { t = localStorage.getItem('candle'); } catch {}
+  const r = document.documentElement;
+  r.dataset.theme = t || r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+</script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="name"><a href="#home">Aryan Musharaf</a></h1>
+    <div class="shelf">
+      <svg class="thing wine" style="--n:0" width="11" height="34" viewBox="0 0 11 34" aria-hidden="true">
+        <path pathLength="1" d="M.5 33.5V16.5C.5 12.5 3.5 12 3.5 8.5V1.5h4v7c0 3.500 3 4 3 8v17z"/><path pathLength="1" d="M3.500 5.500h4M.5 20.500h10M.5 28.500h10"/>
+      </svg>
+      <svg class="thing sake" style="--n:1" width="25" height="22" viewBox="0 0 25 22" aria-hidden="true">
+        <path pathLength="1" d="M3.500 21.500C-.5 18.500 0 11.500 3.500 8.500 5.500 6.800 5.500 5 4 1.500h7C9.500 5 9.500 6.800 11.500 8.500c3.500 3 4 10 0 13z"/><path pathLength="1" d="M17 16.500h7.500c0 3-1.200 5-2.500 5h-2.500c-1.300 0-2.500-2-2.500-5z"/>
+      </svg>
+      <svg class="thing book" style="--n:2" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true">
+        <path pathLength="1" d="M.5 19.500V.5h15v19z"/><path pathLength="1" d="M3 15.500V8M6.300 15.500V8M9.700 15.500V8M13 15.500V8"/>
+        <g fill="currentColor"><circle pathLength="1" cx="3" cy="7" r=".9"/><circle pathLength="1" cx="6.300" cy="7" r=".9"/><circle pathLength="1" cx="9.700" cy="7" r=".9"/><circle pathLength="1" cx="13" cy="7" r=".9"/></g>
+        <path pathLength="1" d="M.5 19.500v-5h15v5zM.5 17h15"/>
+      </svg>
+      <button type="button" class="candle" id="candle" aria-pressed="false" aria-label="Light the candle for dark mode">
+        <svg style="--n:3" width="21" height="32" viewBox="0 0 21 32" aria-hidden="true">
+          <path pathLength="1" d="M17 27.500c0-2.300 3.500-2.300 3.500 0s-3.500 2.300-3.500 0"/><path pathLength="1" d="M.5 26.500h16c0 3-2 5-4 5h-8c-2 0-4-2-4-5z"/>
+          <path pathLength="1" d="M5.500 26.500v-13h6v13z"/><path pathLength="1" d="M8.500 13.500v-3"/>
+          <path class="flame" d="M8.500 0C9 3.500 12 5.200 12 8.300a3.500 3.500 0 0 1-7 0C5 5.200 8 3.500 8.500 0z"/><path class="flame core" d="M8.500 5c.3 1.700 1.700 2.500 1.700 4a1.700 1.700 0 0 1-3.400 0c0-1.500 1.400-2.300 1.700-4z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Work</h2>
+    <ul class="two">
+      <li><a class="row" href="https://www.hanoverpark.com" target="_blank" rel="noopener"><span>Hanover Park<i class="c">, </i><i class="d">engineering things</i></span><span class="end">Now</span></a></li>
+      <li><div class="row"><span>Box<i class="c">, </i><i class="d">partner integrations</i></span></div></li>
+      <li><div class="row"><span>Georgia Tech<i class="c">, </i><i class="d">computer science</i></span></div></li>
+      <li class="sub"><div class="row"><span>Machine learning<i class="c">, </i><i class="d">for biology</i></span></div></li>
+      <li class="sub"><div class="row"><span>Decision making<i class="c">, </i><i class="d">for autonomous robots, with Ye Zhao</i></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <ul>
+      <li><a class="row" href="#superpowers"><span>Superpowers</span><span class="end">Nov 2026</span></a></li>
+      <li><a class="row" href="#notes-to-me"><span>Notes to me</span><span class="end">Nov 2026</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Reading</h2>
+    <ul class="two">
+      <li><a class="row" href="https://www.goodreads.com/book/show/54776136-what-s-good" target="_blank" rel="noopener"><span>What’s Good?<i class="c">, </i><i class="d">Peter Hoffman</i></span></a></li>
+      <li><a class="row" href="https://www.goodreads.com/book/show/144407855-how-to-know-a-person" target="_blank" rel="noopener"><span>How to Know a Person<i class="c">, </i><i class="d">David Brooks</i></span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Not work</h2>
+    <ul class="two" id="open">
+      <li><button type="button" class="row" aria-expanded="false" aria-controls="q1"><span>Questions<i class="c">, </i><i class="d">most have been answered before</i></span><span class="plus"></span></button>
+        <div class="more" id="q1"><p>I try to spend a lot of my free time reading. I think most questions you could have in life have been asked and answered many times before, and I try to find answers of my own whether it’s in history books, biographies, fiction, or even academic papers/textbooks.</p></div></li>
+      <li><button type="button" class="row" aria-expanded="false" aria-controls="q2"><span>Teaching<i class="c">, </i><i class="d">one day, when I am able</i></span><span class="plus"></span></button>
+        <div class="more" id="q2"><p>One day I hope to teach when I am able. Few things are more beautiful than helping impart knowledge to someone that is hungry for it.</p></div></li>
+      <li><button type="button" class="row" aria-expanded="false" aria-controls="q3"><span>The brain<i class="c">, </i><i class="d">what is it, really?</i></span><span class="plus"></span></button>
+        <div class="more" id="q3"><p>What is the brain, really? Are we just functions generated by hundreds of years of evolution, fine-tuned by our lived experience?</p></div></li>
+      <li><button type="button" class="row" aria-expanded="false" aria-controls="q4"><span>The soul<i class="c">, </i><i class="d">can we prove that it exists?</i></span><span class="plus"></span></button>
+        <div class="more" id="q4"><p>I have always believed in the existence of a soul, something more than our base instincts. Can we rigorously prove that such a thing exists?</p></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Elsewhere</h2>
+    <ul class="two raw">
+      <li><a class="row" href="https://x.com/aryanmusharaf" target="_blank" rel="noopener"><span>X<i class="c">, </i><i class="d">@aryanmusharaf</i></span></a></li>
+      <li><a class="row" href="https://linkedin.com/in/aryanmusharaf" target="_blank" rel="noopener"><span>LinkedIn<i class="c">, </i><i class="d">in/aryanmusharaf</i></span></a></li>
+      <li><a class="row" href="https://github.com/mushster" target="_blank" rel="noopener"><span>GitHub<i class="c">, </i><i class="d">@mushster</i></span></a></li>
+      <li><a class="row" href="mailto:aryanmusharaf11@gmail.com"><span>Email<i class="c">, </i><i class="d">aryanmusharaf11@gmail.com</i></span></a></li>
+    </ul>
+  </section>
+
+  <article data-page="superpowers">
+    <div class="hd"><h1>Superpowers</h1><time datetime="2026-11-13">13 November, 2026</time></div>
+    <p>Just do it.</p><p>Just start.</p><p>Keep doing it.</p><p>Believe.</p>
+  </article>
+  <article data-page="notes-to-me">
+    <div class="hd"><h1>Notes to me</h1><time datetime="2026-11-13">13 November, 2026</time></div>
+    <p>Humans are spectacular because we wield tools. Internalize the fact that everything is a tool. Pick up sonder or anger or longing when you need it, and put it down before you are consumed.</p>
+  </article>
+</main>
+<script>
+{
+  const root = document.documentElement, candle = document.getElementById('candle');
+  const label = () => {
+    const lit = root.dataset.theme === 'dark';
+    candle.setAttribute('aria-pressed', lit);
+  };
+  candle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('candle', root.dataset.theme); } catch {}
+    label();
+  });
+  label();
+
+  document.getElementById('open').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // #superpowers and #notes-to-me are pages; anything else is the index.
+  const pages = [...document.querySelectorAll('article')];
+  const show = () => {
+    const page = pages.find((p) => p.dataset.page === location.hash.slice(1));
+    pages.forEach((p) => p.classList.toggle('on', p === page));
+    document.body.classList.toggle('reading', !!page);
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still) document.startViewTransition(show); else show();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('reading')) location.hash = 'home';
+  });
+  show();
+}
+</script>
+</body>
+</html>
